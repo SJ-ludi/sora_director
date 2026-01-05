@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sora Director Portable</title>
+
+
+
+
+
+
+
+
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora 2 Director's Studio Pro</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FileSaver for Single File Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: { 850: '#151e2e', 950: '#020617' },
+                        primary: { 500: '#3b82f6', 600: '#2563eb' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        html { scroll-behavior: smooth; }
+        .fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(10px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .option-card.selected {
+            border-color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 0 1px #3b82f6;
+        }
+        .option-card.selected .check-badge { opacity: 1; transform: scale(1); }
+
+        /* 카드 이미지: 어떤 비율이든 중앙 기준으로 꽉 차게, 넘치는 부분은 잘라서 표시 */
+        .option-card .h-\[70\%\] img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        /* 일부 이미지가 wrapper로 감싸져도 동일하게 적용 */
+        .option-card .h-\[70\%\] .dyn-img-link-wrapper-di-script img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* 이미지 위에 표시되는 외부 attribution / 확대 버튼 전부 숨김 */
+        .dyn-img-link-di-script,
+        .dyn-img-attribution-button-di-script,
+        .dyn-img-inline-attribution-di-script {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Pretendard, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-0{bottom:0px}.right-0{right:0px}.top-full{top:100%}.right-2{right:0.5rem}.top-2{top:0.5rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-10{z-index:10}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:0.25rem}.mr-2{margin-right:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-2{margin-top:0.5rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-14{height:3.5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-px{height:1px}.h-screen{height:100vh}.h-32{height:8rem}.h-\[30\%\]{height:30%}.h-\[70\%\]{height:70%}.h-full{height:100%}.w-12{width:3rem}.w-16{width:4rem}.w-48{width:12rem}.w-full{width:100%}.w-px{width:1px}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-\[90\%\]{--tw-translate-y:90%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-0{--tw-scale-x:0;--tw-scale-y:0;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-16 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/50{border-color:rgb(51 65 85 / 0.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/50{background-color:rgb(30 41 59 / 0.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-0\.5{padding:0.125rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-40{padding-bottom:10rem}.text-left{text-align:left}.font-mono{font-family:JetBrains Mono, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.placeholder-slate-600::placeholder{--tw-placeholder-opacity:1;color:rgb(71 85 105 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-60{opacity:0.6}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-900\/20{--tw-shadow-color:rgb(30 58 138 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-blue-900\/30{--tw-shadow-color:rgb(30 58 138 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-green-900\/20{--tw-shadow-color:rgb(20 83 45 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-blue-500\/30 *::selection{background-color:rgb(59 130 246 / 0.3)}.selection\:bg-blue-500\/30::selection{background-color:rgb(59 130 246 / 0.3)}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:border-transparent:focus{border-color:transparent}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:block{display:block}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.group:hover .group-hover\:animate-bounce{animation:bounce 1s infinite}.group:hover .group-hover\:bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:block{display:block}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:relative{position:relative}.lg\:hidden{display:none}.lg\:h-full{height:100%}.lg\:h-40{height:10rem}.lg\:w-20{width:5rem}.lg\:w-\[400px\]{width:400px}.lg\:translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:p-10{padding:2.5rem}.lg\:px-6{padding-left:1.5rem;padding-right:1.5rem}.lg\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style><link type="text/css" href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0,0,50&amp;icon_names=link" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=open_in_full" rel="stylesheet"><style id="dyn-img-link-styles-di-script">
+      .dyn-img-link-wrapper-di-script {
+        anchor-scope: all;
+        display: contents;
+        position: relative;
+        z-index: 1;
+      }
+
+      .dyn-img-link-wrapper-di-script img {
+        anchor-name: --photo;
+        display: block;
+        max-width: 100%;
+      }
+
+      .dyn-img-link-di-script {
+        z-index: 999999;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 9999px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        color: white;
+        height: clamp(13px, calc(max(anchor-size(width), anchor-size(height)) * 0.3), 21px);
+        width: clamp(13px, calc(max(anchor-size(width), anchor-size(height)) * 0.3), 21px);
+        padding: 4px;
+        position: absolute;
+
+        bottom: anchor(bottom);
+        left: anchor(left);
+        margin-left: 10px;
+        margin-bottom: 10px;
+
+        transition: background-color 0.2s ease-in-out;
+      }
+
+      .dyn-img-link-di-script:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+      }
+
+      .dyn-img-link-di-script span {
+        font-size: 14px;
+        vertical-align: top;
+      }
+
+      .dyn-img-attribution-button-di-script {
+        z-index: 999999;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 9999px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        color: white;
+        width: clamp(13px, calc(max(anchor-size(width), anchor-size(height)) * 0.3), 21px);
+        height: clamp(13px, calc(max(anchor-size(width), anchor-size(height)) * 0.3), 21px);
+        padding: 4px;
+
+        position: absolute;
+        position-anchor: --photo;
+        top: anchor(top);
+        right: anchor(right);
+        margin-top: 10px;
+        margin-right: 10px;
+
+        transition: background-color 0.2s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dyn-img-attribution-button-di-script:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+      }
+
+      .dyn-img-attribution-button-di-script span {
+        font-size: 14px;
+        vertical-align: top;
+      }
+
+      .dyn-img-inline-attribution-di-script {
+        z-index: 999999;
+        font-size: 12px;
+        padding: 4px;
+        display: none;
+
+        position: absolute;
+        position-anchor: --photo;
+        bottom: anchor(bottom);
+        right: anchor(right);
+        margin-bottom: 8px;
+        margin-right: 8px;
+
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: right;
+
+        white-space: nowrap;
+        background-color: rgba(0, 0, 0, 0.8);
+        border-radius: 9999px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        color: white;
+      }
+    </style></head>
+<body class="bg-slate-950 text-slate-200 h-screen flex flex-col overflow-hidden selection:bg-blue-500/30">
+
+    <!-- Top Bar -->
+    <header class="h-14 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 lg:px-6 z-30 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 p-1.5 rounded-lg">
+                <span class="material-symbols-rounded text-white text-xl">movie_filter</span>
+            </div>
+            <h1 class="font-bold text-lg tracking-tight text-white">Sora 2 <span class="font-light text-slate-400 hidden sm:inline">Director's Studio Pro</span></h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- Download Source Button -->
+            <div class="flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-green-400 border border-green-500/30 rounded-md bg-green-500/10"><span class="material-symbols-rounded text-base">cloud_done</span><span>PORTABLE MODE</span></div>
+            
+            <div class="h-6 w-px bg-slate-800 mx-1"></div>
+            
+            <!-- Presets -->
+            <div class="relative group hidden md:block">
+                <button class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md transition-colors">
+                    <span class="material-symbols-rounded text-base text-yellow-400">star</span>
+                    프리셋
+                </button>
+                <div class="absolute right-0 top-full mt-2 w-48 bg-slate-800 border border-slate-700 rounded-xl shadow-xl p-1 hidden group-hover:block z-50">
+                    <button onclick="applyPreset('cinematic')" class="w-full text-left px-3 py-2 text-sm hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition-colors">🎬 Cinematic Epic</button>
+                    <button onclick="applyPreset('anime')" class="w-full text-left px-3 py-2 text-sm hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition-colors">🎨 Anime (Ghibli)</button>
+                    <button onclick="applyPreset('cyberpunk')" class="w-full text-left px-3 py-2 text-sm hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white transition-colors">🌃 Cyberpunk</button>
+                </div>
+            </div>
+            
+            <button onclick="randomizeAll()" title="랜덤 설정" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                <span class="material-symbols-rounded text-xl">casino</span>
+            </button>
+            <button onclick="resetAll()" title="초기화" class="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-colors">
+                <span class="material-symbols-rounded text-xl">restart_alt</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- Left Navigation Rail -->
+        <nav class="w-16 lg:w-20 bg-slate-900 border-r border-slate-800 flex flex-col items-center py-6 gap-6 shrink-0 z-20">
+            <button onclick="scrollToSection('scene')" data-target="scene" class="nav-item group relative flex flex-col items-center gap-1 w-full">
+                <div class="p-3 rounded-xl bg-slate-800 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-lg shadow-blue-900/20">
+                    <span class="material-symbols-rounded text-2xl">edit_note</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Scene</span>
+            </button>
+            <button onclick="scrollToSection('camera')" data-target="camera" class="nav-item group relative flex flex-col items-center gap-1 w-full">
+                <div class="p-3 rounded-xl bg-slate-800/50 text-slate-400 group-hover:bg-slate-700 group-hover:text-white transition-all">
+                    <span class="material-symbols-rounded text-2xl">videocam</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-500 group-hover:text-slate-300 transition-colors">Camera</span>
+            </button>
+            <button onclick="scrollToSection('lighting')" data-target="lighting" class="nav-item group relative flex flex-col items-center gap-1 w-full">
+                <div class="p-3 rounded-xl bg-slate-800/50 text-slate-400 group-hover:bg-slate-700 group-hover:text-white transition-all">
+                    <span class="material-symbols-rounded text-2xl">light_mode</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-500 group-hover:text-slate-300 transition-colors">Light</span>
+            </button>
+            <button onclick="scrollToSection('style')" data-target="style" class="nav-item group relative flex flex-col items-center gap-1 w-full">
+                <div class="p-3 rounded-xl bg-slate-800/50 text-slate-400 group-hover:bg-slate-700 group-hover:text-white transition-all">
+                    <span class="material-symbols-rounded text-2xl">palette</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-500 group-hover:text-slate-300 transition-colors">Style</span>
+            </button>
+            <button onclick="scrollToSection('tech')" data-target="tech" class="nav-item group relative flex flex-col items-center gap-1 w-full">
+                <div class="p-3 rounded-xl bg-slate-800/50 text-slate-400 group-hover:bg-slate-700 group-hover:text-white transition-all">
+                    <span class="material-symbols-rounded text-2xl">tune</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-500 group-hover:text-slate-300 transition-colors">Tech</span>
+            </button>
+        </nav>
+
+        <!-- Center Content Area -->
+        <main id="mainScroll" class="flex-1 relative overflow-y-auto overflow-x-hidden bg-slate-950 scroll-smooth">
+            <div class="max-w-5xl mx-auto p-6 lg:p-10 pb-40 space-y-16">
+                
+                <!-- Section 1: The Scene -->
+                <section id="section-scene" class="space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-3xl font-bold text-white tracking-tight">01. The Scene</span>
+                        <div class="h-px flex-1 bg-slate-800"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2 space-y-2">
+                            <label class="text-sm font-semibold text-blue-400 uppercase tracking-wider flex items-center gap-2">
+                                <span class="material-symbols-rounded text-lg">person</span> Main Subject
+                            </label>
+                            <input type="text" id="input-subject" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-600 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-lg" placeholder="예: 미래 도시의 사무라이, 춤추는 로봇...">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Action</label>
+                            <input type="text" id="input-action" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-600 focus:border-blue-500 outline-none transition-all" placeholder="예: 빗속을 걷는다...">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Location</label>
+                            <input type="text" id="input-location" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-600 focus:border-blue-500 outline-none transition-all" placeholder="예: 네온 사인 골목...">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Cinematography -->
+                <section id="section-camera" class="space-y-8">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl font-bold text-white tracking-tight">02. Cinematography</span>
+                        <div class="h-px flex-1 bg-slate-800"></div>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-bold text-slate-400 ml-1">SHOT FRAMING</h3>
+                        <div id="grid-framing" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                <div onclick="toggleOption('framing', 'wide')" id="card-framing-wide" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://media.istockphoto.com/id/1444281757/video/extreme-wide-shot-of-tourist-male-walking-backwards-the-sunset-in-desert.jpg?s=640x640&k=20&c=_SFlsJKJNlpzBQ2hTg7tyyfH9rUXI5JYUrxb-H-PGTw=" alt="Wide Shot" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Wide Shot</span>
+                        <span class="text-[10px] text-slate-500 truncate">전체 배경</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('framing', 'medium')" id="card-framing-medium" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.05s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgVAG5MLQf3unQXP1LvFxPC6PJVWDPqsmsqg&s" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Medium Shot" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Medium Shot</span>
+                        <span class="text-[10px] text-slate-500 truncate">상반신</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('framing', 'closeup')" id="card-framing-closeup" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.1s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcThv5gx3kYFnZERvLOhdwxuvblmhVT685lcVIXr2pLuDd8vtm4gl_aOFyYBlVFXbvMCoaFgeLWG3Xk3EwQ" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Close Up" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Sergei Novak/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Close Up</span>
+                        <span class="text-[10px] text-slate-500 truncate">얼굴 디테일</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('framing', 'extreme_closeup')" id="card-framing-extreme_closeup" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.15000000000000002s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcS16GMUPB6EUXVE3mQ2BjGiED2dJCRvM6qtTx8LLam3impBIegXRXW2jns-5C1lmZ8-zOIxIIE5L_doR6Y" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Extreme CU" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Serenko Nata/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Extreme CU</span>
+                        <span class="text-[10px] text-slate-500 truncate">초근접</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('framing', 'ots')" id="card-framing-ots" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.2s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTpnOqXpGmx4YfxS4dgQTelTNfETi_DBVHwrWq54lezv9EAtSbkoZRowODWo1Cjo8uAxDlAoOMWE2G-REc" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Over Shoulder" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">PeopleImages/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Over Shoulder</span>
+                        <span class="text-[10px] text-slate-500 truncate">대화 장면</span>
+                    </div>
+                </div>
+            </div>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-bold text-slate-400 ml-1">CAMERA ANGLE</h3>
+                        <div id="grid-angle" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <div onclick="toggleOption('angle', 'eye')" id="card-angle-eye" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoyWHnyBU8fzaTDtYCDyX3KStMQa9TjC54pg&s" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Eye Level" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Eye Level</span>
+                        <span class="text-[10px] text-slate-500 truncate">눈높이</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('angle', 'low')" id="card-angle-low" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.05s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT3Sqr9HilBOdKkGgPguvcV1iPH_p0QD1gDSLv1kgF6Q3B8u1jHqiNyPSs3fLEnlzIMVtnqgSFjmIwu1hc" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Low Angle" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Wirestock/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Low Angle</span>
+                        <span class="text-[10px] text-slate-500 truncate">웅장함</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('angle', 'high')" id="card-angle-high" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.1s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcS8w_TJZi6zJzOsWz9T7p8nbWNLS3xYUCySxYKpJ3NyilbF5ePF8qYMzI00vswq2baBJDPnLb097N9ZNAU" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="High Angle" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">halbergman/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">High Angle</span>
+                        <span class="text-[10px] text-slate-500 truncate">조망</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('angle', 'overhead')" id="card-angle-overhead" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.15000000000000002s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQV0xeGuMAB_G69VQB9gnkaeYQ5pBEUpLhwxjpv8LPBxDvLmCH1pdYAX72xT-Q2AbklpYCYUYes5v6TH6w" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Top Down" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">flashfilm/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Top Down</span>
+                        <span class="text-[10px] text-slate-500 truncate">수직 부감</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('angle', 'dutch')" id="card-angle-dutch" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.2s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn1eRQwkL3Bk3IF2OYSemt_K8ARAN2Ts_aug&s" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Dutch Angle" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Dutch Angle</span>
+                        <span class="text-[10px] text-slate-500 truncate">긴장감</span>
+                    </div>
+                </div>
+            </div>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-bold text-slate-400 ml-1">CAMERA MOVEMENT</h3>
+                        <div id="grid-movement" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <div onclick="toggleOption('movement', 'static')" id="card-movement-static" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT1gjQlvh6fdT63WAmipCZJWN_zU7YSGXVGXU_YoqV1W_TgohOdmnkV0SGmITkrNBUiwu6v4vBnoYrVqw4" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Static" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">GaudiLab/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Static</span>
+                        <span class="text-[10px] text-slate-500 truncate">고정</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'pan')" id="card-movement-pan" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.05s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Pan1.gif" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Pan" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Pan</span>
+                        <span class="text-[10px] text-slate-500 truncate">좌우 회전</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'tracking')" id="card-movement-tracking" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.1s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://www.shutterstock.com/image-illustration/lateral-camera-tracking-dolly-600w-27737062.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Tracking" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Tracking</span>
+                        <span class="text-[10px] text-slate-500 truncate">따라가기</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'dolly_in')" id="card-movement-dolly_in" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.15000000000000002s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTjIK_ohpDmEKFq_Nj4M5bqUc0RkeRv1ixJUqWTWvgBszDuihnBjiHT3V3VbKvpdBCXOR84yKGL5IGWG1w" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Dolly In" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">VikiVector/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Dolly In</span>
+                        <span class="text-[10px] text-slate-500 truncate">다가가기</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'fpv')" id="card-movement-fpv" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.2s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQDara_dWx5dyY7Xi9_8om24EPwGxfs47Nfp6uUWmFGrDk8QkJbJABAWNfUZ9JRk8MUWCgnoB8" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="FPV Drone" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">FPV Drone</span>
+                        <span class="text-[10px] text-slate-500 truncate">1인칭 질주</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'handheld')" id="card-movement-handheld" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.25s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS5cPl5pSinqntkKU26xOFHlo34-9nZuuO1ECeKZbNKi1xIQfhZiZUkpVO2KV8aEbci7PzquHc" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Handheld" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Handheld</span>
+                        <span class="text-[10px] text-slate-500 truncate">흔들림</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'orbit')" id="card-movement-orbit" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.30000000000000004s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRf72vUtpPt0Hcq2O-48abufbkeRbamAiGmHYNdgVp94lmAEBDQn_hbUN3PCwg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Orbit" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Orbit</span>
+                        <span class="text-[10px] text-slate-500 truncate">회전</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('movement', 'crane')" id="card-movement-crane" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.35000000000000003s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://media.istockphoto.com/id/1129808262/photo/film-making-gear-camera-crane.jpg?s=612x612&w=0&k=20&c=qSvbb0x2FXy61dLE6zS8Jp1NHpoaGJuCDSGgExLal0Q=" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Crane" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Crane</span>
+                        <span class="text-[10px] text-slate-500 truncate">상승</span>
+                    </div>
+                </div>
+            </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Light & Atmosphere -->
+                <section id="section-lighting" class="space-y-8">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl font-bold text-white tracking-tight">03. Light &amp; Atmosphere</span>
+                        <div class="h-px flex-1 bg-slate-800"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-bold text-slate-400 ml-1">LIGHTING SOURCE</h3>
+                            <div id="grid-lighting" class="grid grid-cols-2 gap-3">
+                <div onclick="toggleOption('lighting', 'golden')" id="card-lighting-golden" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMeGQG7jsjjX6oF1CrTBWRERcOuA6ZGOdj5Q&s" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Golden Hour" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Golden Hour</span>
+                        <span class="text-[10px] text-slate-500 truncate">일몰/일출</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('lighting', 'neon')" id="card-lighting-neon" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.05s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRED4NuwYNoIHbwWvlLiMFSw7ipusiOQgVB2jBQ5auPEXrYGy0Y2fUOm6_qOKqaofQCx78rVG9dl2eFEnM" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Cyber Neon" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Hanson Mao() / 500px/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Cyber Neon</span>
+                        <span class="text-[10px] text-slate-500 truncate">네온</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('lighting', 'natural')" id="card-lighting-natural" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.1s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTtAYQCqvLt7cDO5kQcHsE29w9eUqoeisyXeDBPazbACObanCpMlO-ElvjhnNQJ6xzRxge1nN4" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Natural" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Natural</span>
+                        <span class="text-[10px] text-slate-500 truncate">자연광</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('lighting', 'dramatic')" id="card-lighting-dramatic" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.15000000000000002s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://thumbs.dreamstime.com/b/vintage-movie-camera-dramatic-lighting-smoke-illuminated-effects-creating-nostalgic-atmosphere-ideal-film-cinema-356366555.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Dramatic" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Dramatic</span>
+                        <span class="text-[10px] text-slate-500 truncate">강한 대비</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('lighting', 'studio')" id="card-lighting-studio" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.2s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSHEJH9RL6g1x8JMgH8p0ViklWugg8mGKN7JQxjwlrEpJJkCctDMViK6fOiuRYwtPj1Ls6MZSA18TAAVto" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Studio" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">TatyanaTitova/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Studio</span>
+                        <span class="text-[10px] text-slate-500 truncate">스튜디오</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('lighting', 'cinematic')" id="card-lighting-cinematic" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.25s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://media.istockphoto.com/id/1480245214/photo/cameraman-shooting-with-professional-camera.jpg?s=612x612&w=0&k=20&c=YTvnP3-p_SgXL4gNdLPhGbJvm4YlHCn3wcwackhbBuM=" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Cinematic" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Cinematic</span>
+                        <span class="text-[10px] text-slate-500 truncate">영화적</span>
+                    </div>
+                </div>
+            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-bold text-slate-400 ml-1">ATMOSPHERE / WEATHER</h3>
+                            <div id="grid-weather" class="grid grid-cols-2 gap-3">
+                <div onclick="toggleOption('weather', 'sunny')" id="card-weather-sunny" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSjU_bt1ppwCmm_-j-rrE-zTkX3jD0jFK1wNtmP4W6CiCYoxxe--nyp-YU-1XdJv5dylIn4Qqa6e9ouL1A" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Sunny" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Manuel Breva Colmeiro/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Sunny</span>
+                        <span class="text-[10px] text-slate-500 truncate">맑음</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('weather', 'rain')" id="card-weather-rain" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.05s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRr4p9keS1Tes0kDbH62WJTMqI-_ASPiDiZMSudXQHy2Prd78MAZ3r9Fu_7f-XqvqHR6UpGJyvt2cnDmt4" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Rainy" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Anna_Anikina/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Rainy</span>
+                        <span class="text-[10px] text-slate-500 truncate">비</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('weather', 'snow')" id="card-weather-snow" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.1s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSbzOy__K4HVZ1kg_Yifi_0FH4t6ciIS9ZuWT1BNfGHv6wO6dKtxkmRb_ThEKxy9qvjRBVCaeBRipOnKHw" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Snow" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Kalichka/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Snow</span>
+                        <span class="text-[10px] text-slate-500 truncate">눈</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('weather', 'fog')" id="card-weather-fog" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.15000000000000002s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTE-0UxAPZfmte-DTnJq4LmUsewzQQKVI9F15Xgza68LJtwG9Krz94owiEnDXnxtdW45NGd9XI2rXExdhk" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Foggy" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Octavian Lazar/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Foggy</span>
+                        <span class="text-[10px] text-slate-500 truncate">안개</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('weather', 'storm')" id="card-weather-storm" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.2s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQUTMq62uEHIcX3uuDdKncTdvmIvyZNUG7GtCDjyk5fyrHRgj4bcOkKXxnlroPvrKhbTtOELV6TjXfsdjg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Storm" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">welcomia/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Storm</span>
+                        <span class="text-[10px] text-slate-500 truncate">폭풍</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('weather', 'night')" id="card-weather-night" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.25s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRWKDNjYQlOMRonU3ouIHWvBH3ZLbt5gy7DuYF2ujaQXIWEDQU-zRS4gtYNfA9eV7oI4bg6vFV3vuDqkO8" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Night" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">FTiare/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Night</span>
+                        <span class="text-[10px] text-slate-500 truncate">밤</span>
+                    </div>
+                </div>
+            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Visual Style -->
+                <section id="section-style" class="space-y-8">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl font-bold text-white tracking-tight">04. Visual Style</span>
+                        <div class="h-px flex-1 bg-slate-800"></div>
+                    </div>
+                    <div id="grid-style" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div onclick="toggleOption('style', 'photoreal')" id="card-style-photoreal" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://thumbs.dreamstime.com/b/futuristic-smart-city-concept-illustration-landscape-skyscrapers-transport-lines-photorealistic-d-style-visualization-297126213.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Photorealistic" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Photorealistic</span>
+                        <span class="text-[10px] text-slate-500 truncate">실사</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', 'anime')" id="card-style-anime" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.05s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSa_v8V85icee20Y-a595Hmvd6cW_pPt_x_kyKMRvoauMB87kPCzq4clqAeNhMwBLLaDuTvcjgLOMbByDc" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Anime" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Grandfailure/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Anime</span>
+                        <span class="text-[10px] text-slate-500 truncate">지브리</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', '3d')" id="card-style-3d" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.1s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://as2.ftcdn.net/jpg/05/14/82/77/1000_F_514827753_ODTz3xAL9VXFEcY32sZ23owkqleRPpkT.jpg" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="3D Render" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">3D Render</span>
+                        <span class="text-[10px] text-slate-500 truncate">픽사/3D</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', 'vintage')" id="card-style-vintage" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.15000000000000002s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcR2cZzgGHxnesBY8xpPYU-cO3gXuECUfUx0Z8XhX_k3O-ZXytyabzFoZoZ3puK58h726VC58uQqLrJSmHE" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Vintage" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Leila Melhado/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Vintage</span>
+                        <span class="text-[10px] text-slate-500 truncate">필름</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', 'painting')" id="card-style-painting" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.2s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQjo4Bbk7r7ie4AZoJ2bEcd3QY4vyAQ_5eqUlDkbSkOU9N6lW-YIAcaXXd4_K7TfOyDYh78aIiWt5nMYGo" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Oil Painting" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Max5799/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Oil Painting</span>
+                        <span class="text-[10px] text-slate-500 truncate">유화</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', 'bw')" id="card-style-bw" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.25s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSTlv_j61_O8UpKeS38nWfycUGX1MiozYxFjGTjhqaCKAdVtOm5_lewQTlMo820FI-u-S8hXPChGqeFh1M" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Black &amp; White" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Quooki/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Black &amp; White</span>
+                        <span class="text-[10px] text-slate-500 truncate">흑백</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', 'cyberpunk')" id="card-style-cyberpunk" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.30000000000000004s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <div class="dyn-img-link-wrapper-di-script" style="border-radius: 0px;"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQIcVJkxqjZfSMT1QZr7qdf8WtXxqwvL-KtxCsJhlEFuxOWW0u0J2wrmIn2BDpGAPPSEwjWFxLBWDdFnBk" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Cyberpunk" loading="lazy" style=""><button class="dyn-img-attribution-button-di-script" title="Image Attribution" style="display: flex;"><span class="material-symbols-outlined">open_in_full</span></button><span class="dyn-img-inline-attribution-di-script" style="display: none;">Iakov Zaiats/Getty Images</span></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Cyberpunk</span>
+                        <span class="text-[10px] text-slate-500 truncate">미래</span>
+                    </div>
+                </div>
+            
+                <div onclick="toggleOption('style', 'clay')" id="card-style-clay" class="option-card relative rounded-xl border border-slate-800 bg-slate-900 overflow-hidden cursor-pointer group fade-in-up hover:border-slate-600 transition-all h-32 lg:h-40 flex flex-col" style="animation-delay: 0.35000000000000003s">
+                    <div class="h-[70%] w-full relative overflow-hidden bg-slate-800">
+                        <img src="https://media.istockphoto.com/id/464386418/video/cartoon-of-the-tire-part-1.jpg?s=640x640&k=20&c=2SmiH-GBKpCO45cPerTxACQzkOm3qDdAmlSyR7f8LMM=" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" alt="Claymation" loading="lazy" style="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+                        <div class="check-badge absolute top-2 right-2 bg-blue-600 text-white rounded-full p-0.5 shadow-lg transform scale-0 opacity-0 transition-all duration-300">
+                            <span class="material-symbols-rounded text-sm">check</span>
+                        </div>
+                    </div>
+                    <div class="h-[30%] px-3 flex flex-col justify-center bg-slate-900 border-t border-slate-800 z-10">
+                        <span class="font-bold text-xs lg:text-sm text-slate-200 truncate group-hover:text-blue-400 transition-colors">Claymation</span>
+                        <span class="text-[10px] text-slate-500 truncate">스톱모션</span>
+                    </div>
+                </div>
+            </div>
+                </section>
+
+                <!-- Section 5: Tech Specs -->
+                <section id="section-tech" class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl font-bold text-white tracking-tight">05. Technical Specs</span>
+                        <div class="h-px flex-1 bg-slate-800"></div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 mb-4">ASPECT RATIO</label>
+                            <div id="tech-ratio" class="flex flex-wrap gap-3">
+                <button onclick="setRatio('16:9')" id="btn-ratio-16:9" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-blue-600 border-blue-600 text-white">
+                    16:9
+                </button>
+            
+                <button onclick="setRatio('9:16')" id="btn-ratio-9:16" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700">
+                    9:16
+                </button>
+            
+                <button onclick="setRatio('2.35:1')" id="btn-ratio-2.35:1" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700">
+                    2.35:1
+                </button>
+            
+                <button onclick="setRatio('1:1')" id="btn-ratio-1:1" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700">
+                    1:1
+                </button>
+            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 mb-4">QUALITY &amp; FPS</label>
+                            <div id="tech-quality" class="flex flex-wrap gap-3">
+                <button onclick="toggleQuality('4k')" id="btn-quality-4k" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-blue-600 border-blue-600 text-white">
+                    4K
+                </button>
+            
+                <button onclick="toggleQuality('60fps')" id="btn-quality-60fps" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700">
+                    60 FPS
+                </button>
+            
+                <button onclick="toggleQuality('raw')" id="btn-quality-raw" class="px-4 py-2 rounded-lg text-xs font-bold border transition-all bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700">
+                    RAW Mode
+                </button>
+            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Right Prompt Panel -->
+        <aside id="promptPanel" class="w-full lg:w-[400px] bg-slate-900 border-l border-slate-800 flex flex-col z-30 fixed bottom-0 lg:relative lg:h-full shadow-2xl transition-transform duration-300 transform translate-y-[90%] lg:translate-y-0">
+            <!-- Mobile Handle -->
+            <div class="lg:hidden h-8 flex items-center justify-center cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleMobilePanel()">
+                <div class="w-12 h-1 bg-slate-600 rounded-full"></div>
+            </div>
+
+            <div class="flex-1 p-6 flex flex-col overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="material-symbols-rounded text-blue-500">terminal</span>
+                        Generated Prompt
+                    </h2>
+                    <span id="token-count" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded font-mono">35 chars</span>
+                </div>
+                
+                <div class="flex-1 bg-black rounded-xl border border-slate-700 p-4 font-mono text-sm text-slate-300 leading-relaxed overflow-y-auto relative group mb-4 shadow-inner">
+                    <div id="final-prompt" class="break-words whitespace-pre-wrap outline-none" contenteditable="false">[Subject], --ar 16:9, 4k resolution</div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <button onclick="copyPrompt()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-blue-900/30 flex items-center justify-center gap-2 active:scale-95 transition-all">
+                        <span class="material-symbols-rounded">content_copy</span>
+                        프롬프트 복사
+                    </button>
+                </div>
+
+                <div class="mt-6 bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
+                    <div class="flex items-start gap-2">
+                        <span class="material-symbols-rounded text-yellow-500 text-base mt-0.5">lightbulb</span>
+                        <div class="text-xs text-slate-400 leading-relaxed">
+                            <strong class="text-slate-300 block mb-1">이미지 교체 방법</strong>
+                            배포 전에 여기 HTML에서 각 카드의 img 태그 src에 이미지 주소를 바로 넣어.
+                            src가 비어있으면 이미지는 안 보이는 게 정상이고, 기능에는 영향 없어.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const DB = {
+            framing: [
+                { id: 'wide', label: 'Wide Shot', desc: '전체 배경', value: 'Wide establishing shot', query: 'wide establishing shot landscape' },
+                { id: 'medium', label: 'Medium Shot', desc: '상반신', value: 'Medium shot, waist up', query: 'medium shot waist up cinematic' },
+                { id: 'closeup', label: 'Close Up', desc: '얼굴 디테일', value: 'Close-up shot, detailed facial features', query: 'close up shot face cinematic' },
+                { id: 'extreme_closeup', label: 'Extreme CU', desc: '초근접', value: 'Extreme close-up macro shot', query: 'extreme close up macro eye' },
+                { id: 'ots', label: 'Over Shoulder', desc: '대화 장면', value: 'Over-the-shoulder shot', query: 'over the shoulder shot talking' }
+            ],
+            angle: [
+                { id: 'eye', label: 'Eye Level', desc: '눈높이', value: 'Eye-level angle', query: 'eye level camera shot street' },
+                { id: 'low', label: 'Low Angle', desc: '웅장함', value: 'Low angle shot looking up, heroic', query: 'low angle shot looking up skyscraper' },
+                { id: 'high', label: 'High Angle', desc: '조망', value: 'High angle shot looking down', query: 'high angle shot looking down city' },
+                { id: 'overhead', label: 'Top Down', desc: '수직 부감', value: 'Overhead bird\'s eye view', query: 'top down birds eye view city' },
+                { id: 'dutch', label: 'Dutch Angle', desc: '긴장감', value: 'Dutch angle, canted shot', query: 'dutch angle camera shot tension' }
+            ],
+            movement: [
+                { id: 'static', label: 'Static', desc: '고정', value: 'Static tripod shot', query: 'static tripod shot landscape' },
+                { id: 'pan', label: 'Pan', desc: '좌우 회전', value: 'Slow smooth camera pan', query: 'camera panning shot landscape' },
+                { id: 'tracking', label: 'Tracking', desc: '따라가기', value: 'Tracking shot following subject', query: 'tracking shot following car' },
+                { id: 'dolly_in', label: 'Dolly In', desc: '다가가기', value: 'Slow dolly in push', query: 'dolly in camera movement' },
+                { id: 'fpv', label: 'FPV Drone', desc: '1인칭 질주', value: 'Fast FPV drone shot', query: 'fpv drone racing fast' },
+                { id: 'handheld', label: 'Handheld', desc: '흔들림', value: 'Handheld camera, subtle shake', query: 'handheld camera shot documentary' },
+                { id: 'orbit', label: 'Orbit', desc: '회전', value: '360 degree orbit camera shot', query: 'orbit camera shot 360' },
+                { id: 'crane', label: 'Crane', desc: '상승', value: 'Crane shot rising up', query: 'crane camera shot movie set' }
+            ],
+            lighting: [
+                { id: 'golden', label: 'Golden Hour', desc: '일몰/일출', value: 'Golden hour lighting', query: 'golden hour sunset lighting portrait' },
+                { id: 'neon', label: 'Cyber Neon', desc: '네온', value: 'Neon lighting, cyberpunk colors', query: 'neon lighting night city rain' },
+                { id: 'natural', label: 'Natural', desc: '자연광', value: 'Soft natural window light', query: 'soft natural window light interior' },
+                { id: 'dramatic', label: 'Dramatic', desc: '강한 대비', value: 'Dramatic chiaroscuro lighting', query: 'dramatic chiaroscuro lighting noir' },
+                { id: 'studio', label: 'Studio', desc: '스튜디오', value: 'Professional studio lighting', query: 'studio lighting portrait' },
+                { id: 'cinematic', label: 'Cinematic', desc: '영화적', value: 'Cinematic volumetric lighting', query: 'cinematic volumetric lighting fog' }
+            ],
+            weather: [
+                { id: 'sunny', label: 'Sunny', desc: '맑음', value: 'Clear blue sky', query: 'sunny day blue sky' },
+                { id: 'rain', label: 'Rainy', desc: '비', value: 'Heavy rain, wet surfaces', query: 'heavy rain night city' },
+                { id: 'snow', label: 'Snow', desc: '눈', value: 'Snowstorm, blizzard', query: 'winter snow blizzard forest' },
+                { id: 'fog', label: 'Foggy', desc: '안개', value: 'Thick fog, misty', query: 'foggy forest morning' },
+                { id: 'storm', label: 'Storm', desc: '폭풍', value: 'Thunderstorm, lightning', query: 'thunderstorm lightning dark sky' },
+                { id: 'night', label: 'Night', desc: '밤', value: 'Night time, moonlit', query: 'night sky moon stars' }
+            ],
+            style: [
+                { id: 'photoreal', label: 'Photorealistic', desc: '실사', value: 'Photorealistic, 8k, raw style', query: 'photorealistic portrait 8k' },
+                { id: 'anime', label: 'Anime', desc: '지브리', value: 'Anime style, Studio Ghibli', query: 'studio ghibli style landscape' },
+                { id: '3d', label: '3D Render', desc: '픽사/3D', value: '3D animation, Pixar style', query: 'pixar style 3d character' },
+                { id: 'vintage', label: 'Vintage', desc: '필름', value: 'Vintage 35mm film look', query: 'vintage 35mm film photo' },
+                { id: 'painting', label: 'Oil Painting', desc: '유화', value: 'Oil painting style', query: 'oil painting landscape' },
+                { id: 'bw', label: 'Black & White', desc: '흑백', value: 'Black and white photography', query: 'black and white film noir' },
+                { id: 'cyberpunk', label: 'Cyberpunk', desc: '미래', value: 'Cyberpunk art style', query: 'cyberpunk art style' },
+                { id: 'clay', label: 'Claymation', desc: '스톱모션', value: 'Claymation, stop motion', query: 'claymation cute character' }
+            ],
+            tech: {
+                ratio: [
+                    { id: '16:9', label: '16:9', value: '--ar 16:9' },
+                    { id: '9:16', label: '9:16', value: '--ar 9:16' },
+                    { id: '2.35:1', label: '2.35:1', value: '--ar 2.35:1' },
+                    { id: '1:1', label: '1:1', value: '--ar 1:1' }
+                ],
+                quality: [
+                    { id: '4k', label: '4K', value: '4k resolution' },
+                    { id: '60fps', label: '60 FPS', value: '60fps' },
+                    { id: 'raw', label: 'RAW Mode', value: '--raw' }
+                ]
+            }
+        };
+
+        let state = {
+            subject: '', action: '', location: '',
+            framing: null, angle: null, movement: null, lighting: null, weather: null, style: null,
+            techRatio: '16:9', techQuality: new Set(['4k'])
+        };
+        
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 그리드는 이미 HTML에 렌더되어 있으니, 여기서는 다시 그리지 않아
+            // 배포 전에는 각 카드의 img src에 URL을 직접 넣으면 돼
+            renderTechButtons();
+
+            ['subject', 'action', 'location'].forEach(id => {
+                document.getElementById(`input-${id}`).addEventListener('input', (e) => {
+                    state[id] = e.target.value;
+                    updatePrompt();
+                });
+            });
+
+            updatePrompt();
+        });
+
+        // --- RENDER FUNCTIONS ---
+        
+        function renderTechButtons() {
+            document.getElementById('tech-ratio').innerHTML = DB.tech.ratio.map(item => `
+                <button onclick="setRatio('${item.id}')" id="btn-ratio-${item.id}"
+                    class="px-4 py-2 rounded-lg text-xs font-bold border transition-all ${state.techRatio === item.id ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700'}">
+                    ${item.label}
+                </button>
+            `).join('');
+            document.getElementById('tech-quality').innerHTML = DB.tech.quality.map(item => `
+                <button onclick="toggleQuality('${item.id}')" id="btn-quality-${item.id}"
+                    class="px-4 py-2 rounded-lg text-xs font-bold border transition-all ${state.techQuality.has(item.id) ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700'}">
+                    ${item.label}
+                </button>
+            `).join('');
+        }
+        // --- INTERACTION ---
+
+
+        function toggleOption(category, id) {
+            if (state[category] === id) state[category] = null;
+            else state[category] = id;
+            document.querySelectorAll(`[id^="card-${category}-"]`).forEach(el => el.classList.remove('selected'));
+            if (state[category]) document.getElementById(`card-${category}-${id}`).classList.add('selected');
+            updatePrompt();
+        }
+
+        function setRatio(id) {
+            state.techRatio = id;
+            renderTechButtons();
+            updatePrompt();
+        }
+
+        function toggleQuality(id) {
+            if (state.techQuality.has(id)) state.techQuality.delete(id);
+            else state.techQuality.add(id);
+            renderTechButtons();
+            updatePrompt();
+        }
+
+        function updatePrompt() {
+            let parts = [];
+            let sceneDesc = [];
+            if (state.subject) sceneDesc.push(state.subject);
+            if (state.action) sceneDesc.push(state.action);
+            if (state.location) sceneDesc.push("in " + state.location);
+            
+            parts.push(sceneDesc.length > 0 ? sceneDesc.join(', ') : "[Subject]");
+
+            const cats = ['style', 'framing', 'angle', 'movement', 'lighting', 'weather'];
+            cats.forEach(cat => {
+                if (state[cat]) {
+                    const obj = DB[cat].find(x => x.id === state[cat]);
+                    if (obj) parts.push(obj.value);
+                }
+            });
+
+            const ratioObj = DB.tech.ratio.find(x => x.id === state.techRatio);
+            if (ratioObj) parts.push(ratioObj.value);
+            
+            state.techQuality.forEach(id => {
+                const q = DB.tech.quality.find(x => x.id === id);
+                if (q) parts.push(q.value);
+            });
+
+            const finalString = parts.join(', ');
+            const el = document.getElementById('final-prompt');
+            el.textContent = finalString;
+            document.getElementById('token-count').textContent = finalString.length + " chars";
+            el.parentElement.classList.add('border-blue-500');
+            setTimeout(() => el.parentElement.classList.remove('border-blue-500'), 300);
+        }
+
+        function copyPrompt() {
+            const text = document.getElementById('final-prompt').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('button[onclick="copyPrompt()"]');
+                const org = btn.innerHTML;
+                btn.innerHTML = `<span class="material-symbols-rounded">check</span> Copied!`;
+                btn.classList.add('bg-green-600');
+                setTimeout(() => {
+                    btn.innerHTML = org;
+                    btn.classList.remove('bg-green-600');
+                }, 2000);
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(`section-${id}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.nav-item').forEach(el => {
+                const iconDiv = el.querySelector('div');
+                const textSpan = el.querySelector('span:last-child');
+                if (el.dataset.target === id) {
+                    iconDiv.classList.add('bg-blue-600', 'text-white');
+                    iconDiv.classList.remove('bg-slate-800', 'text-slate-400');
+                    textSpan.classList.add('text-white');
+                } else {
+                    iconDiv.classList.remove('bg-blue-600', 'text-white');
+                    iconDiv.classList.add('bg-slate-800', 'text-slate-400');
+                    textSpan.classList.remove('text-white');
+                }
+            });
+        }
+
+        function toggleMobilePanel() {
+            document.getElementById('promptPanel').classList.toggle('translate-y-[90%]');
+        }
+
+        function resetAll() {
+            state = { subject: '', action: '', location: '', framing: null, angle: null, movement: null, lighting: null, weather: null, style: null, techRatio: '16:9', techQuality: new Set(['4k']) };
+            ['subject', 'action', 'location'].forEach(id => document.getElementById(`input-${id}`).value = '');
+            document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+            renderTechButtons();
+            updatePrompt();
+        }
+
+        function randomizeAll() {
+            resetAll();
+            state.subject = "A futuristic samurai";
+            state.action = "drawing a katana slowly";
+            state.location = "in a neon rain-drenched alley";
+            ['subject', 'action', 'location'].forEach(k => document.getElementById(`input-${k}`).value = state[k]);
+            
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
+            state.framing = pick(DB.framing);
+            state.angle = pick(DB.angle);
+            state.movement = pick(DB.movement);
+            state.lighting = pick(DB.lighting);
+            state.style = pick(DB.style);
+            
+            ['framing', 'angle', 'movement', 'lighting', 'style'].forEach(cat => {
+                const el = document.getElementById(`card-${cat}-${state[cat]}`);
+                if (el) el.classList.add('selected');
+            });
+            updatePrompt();
+        }
+
+        function applyPreset(type) {
+            resetAll();
+            if (type === 'cinematic') { state.style = 'photoreal'; state.framing = 'wide'; state.lighting = 'cinematic'; state.techRatio = '2.35:1'; }
+            else if (type === 'anime') { state.style = 'anime'; state.framing = 'medium'; state.lighting = 'natural'; state.weather = 'sunny'; }
+            else if (type === 'cyberpunk') { state.style = 'cyberpunk'; state.lighting = 'neon'; state.weather = 'rain'; state.angle = 'low'; }
+            
+            ['framing', 'angle', 'movement', 'lighting', 'weather', 'style'].forEach(cat => {
+                if (state[cat]) {
+                    const el = document.getElementById(`card-${cat}-${state[cat]}`);
+                    if (el) el.classList.add('selected');
+                }
+            });
+            renderTechButtons();
+            updatePrompt();
+        }
+
+        // --- SINGLE HTML DOWNLOAD LOGIC ---
+        function downloadSingleHtml() {
+            // 1. Clone the current document to modify it safely
+            const clone = document.documentElement.cloneNode(true);
+            
+            // 2. Convert Internal URLs to Public AI-Gen URLs
+            // We use Pollinations.ai for stable, public, free image generation based on prompts
+            // URL Format: https://image.pollinations.ai/prompt/{encoded_prompt}?width=1280&height=720&nologo=true
+            const images = clone.querySelectorAll('img');
+            images.forEach(img => {
+                const src = img.getAttribute('src');
+                if (src && src.includes('/image?query=')) {
+                    // Extract query
+                    const match = src.match(/query=([^&]+)/);
+                    if (match && match[1]) {
+                        const query = match[1]; // already encoded
+                        const publicUrl = `https://image.pollinations.ai/prompt/${query}?width=1280&height=720&nologo=true&seed=${Math.floor(Math.random()*1000)}`;
+                        img.setAttribute('src', publicUrl);
+                        img.removeAttribute('srcset'); // Remove responsive sets that might point internally
+                    }
+                }
+            });
+
+            // 3. Clean up the download button itself from the downloaded file
+            const btn = clone.querySelector('button[onclick="downloadSingleHtml()"]');
+            if (btn) {
+                const msg = document.createElement('div');
+                msg.className = "flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-green-400 border border-green-500/30 rounded-md bg-green-500/10";
+                msg.innerHTML = `<span class="material-symbols-rounded text-base">cloud_done</span><span>PORTABLE MODE</span>`;
+                btn.parentElement.replaceChild(msg, btn);
+            }
+
+            // 4. Serialize and Download
+            const htmlContent = `<!DOCTYPE html>\n${clone.outerHTML}`;
+            const blob = new Blob([htmlContent], {type: "text/html;charset=utf-8"});
+            saveAs(blob, "sora_director_portable.html");
+        }
+    </script>
+<!-- 
+    Image Source List (Reference for Prompt Logic):
+    "/image?query=wide+establishing+shot+landscape&aspect=16:9"
+    "/image?query=medium+shot+waist+up+cinematic&aspect=16:9"
+    "/image?query=close+up+shot+face+cinematic&aspect=16:9"
+    "/image?query=extreme+close+up+macro+eye&aspect=16:9"
+    "/image?query=over+the+shoulder+shot+talking&aspect=16:9"
+    "/image?query=eye+level+camera+shot+street&aspect=16:9"
+    "/image?query=low+angle+shot+looking+up+skyscraper&aspect=16:9"
+    "/image?query=high+angle+shot+looking+down+city&aspect=16:9"
+    "/image?query=top+down+birds+eye+view+city&aspect=16:9"
+    "/image?query=dutch+angle+camera+shot+tension&aspect=16:9"
+    "/image?query=static+tripod+shot+landscape&aspect=16:9"
+    "/image?query=camera+panning+shot+landscape&aspect=16:9"
+    "/image?query=tracking+shot+following+car&aspect=16:9"
+    "/image?query=dolly+in+camera+movement&aspect=16:9"
+    "/image?query=fpv+drone+racing+fast&aspect=16:9"
+    "/image?query=handheld+camera+shot+documentary&aspect=16:9"
+    "/image?query=orbit+camera+shot+360&aspect=16:9"
+    "/image?query=crane+camera+shot+movie+set&aspect=16:9"
+    "/image?query=golden+hour+sunset+lighting+portrait&aspect=16:9"
+    "/image?query=neon+lighting+night+city+rain&aspect=16:9"
+    "/image?query=soft+natural+window+light+interior&aspect=16:9"
+    "/image?query=dramatic+chiaroscuro+lighting+noir&aspect=16:9"
+    "/image?query=studio+lighting+portrait&aspect=16:9"
+    "/image?query=cinematic+volumetric+lighting+fog&aspect=16:9"
+    "/image?query=sunny+day+blue+sky&aspect=16:9"
+    "/image?query=heavy+rain+night+city&aspect=16:9"
+    "/image?query=winter+snow+blizzard+forest&aspect=16:9"
+    "/image?query=foggy+forest+morning&aspect=16:9"
+    "/image?query=thunderstorm+lightning+dark+sky&aspect=16:9"
+    "/image?query=night+sky+moon+stars&aspect=16:9"
+    "/image?query=photorealistic+portrait+8k&aspect=16:9"
+    "/image?query=studio+ghibli+style+landscape&aspect=16:9"
+    "/image?query=pixar+style+3d+character&aspect=16:9"
+    "/image?query=vintage+35mm+film+photo&aspect=16:9"
+    "/image?query=oil+painting+landscape&aspect=16:9"
+    "/image?query=black+and+white+film+noir&aspect=16:9"
+    "/image?query=cyberpunk+art+style&aspect=16:9"
+    "/image?query=claymation+cute+character&aspect=16:9"
+-->
+
+</body></html>
